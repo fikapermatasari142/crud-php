@@ -4,6 +4,12 @@ session_start();
 
 include 'config/app.php';
 
+// Kalau udah login, langsung lempar ke index
+if (isset($_SESSION['login'])) {
+    header("Location: index.php");
+    exit;
+}
+
 // check apakah tombol login ditekan
 if (isset($_POST['login'])){
 
@@ -37,9 +43,7 @@ if (isset($_POST['login'])){
       $error = true;
 }
 
-
 ?>
-
 
 <!doctype html>
 <html lang="en">
@@ -49,7 +53,7 @@ if (isset($_POST['login'])){
     <meta name="description" content="">
     <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
     <meta name="generator" content="Hugo 0.104.2">
-    <title>Signin Template · Bootstrap v5.2</title>
+    <title>Login | EDUCONTROL</title>
 
     <link rel="canonical" href="https://getbootstrap.com/docs/5.2/examples/sign-in/">
 
@@ -123,7 +127,8 @@ integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLAS
 <main class="form-signin w-100 m-auto">
   <form action="" method="POST">
     <img class="mb-4" src="assets/img/bootstrap-logo.svg" alt="" width="72" height="57">
-    <h1 class="h3 mb-3 fw-normal">Login</h1>
+    <h1 class="h3 mb-3 fw-normal">EDUCONTROL</h1>
+    <p class="mb-3 text-muted">Sistem Informasi Manajemen & Kontrol Data Edukasi</p>
 
     <?php if (isset($error)) : ?>
     <div class="alert alert-danger" text-center> 
@@ -141,7 +146,7 @@ integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLAS
     </div>
 
     <button class="w-100 btn btn-lg btn-primary" type="submit" name="login">Login</button>
-    <p class="mt-5 mb-3 text-muted">&copy; CRUD PHP by FZ</p>
+    <p class="mt-5 mb-3 text-muted">&copy; EDUCONTROL - Sistem Informasi Manajemen & Kontrol Data Edukasi</p>
   </form>
 </main>
     

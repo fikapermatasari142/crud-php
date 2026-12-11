@@ -44,7 +44,7 @@ $data_akun = select("SELECT * FROM akun ORDER BY id_akun DESC LIMIT $awalData, $
             <td><?= $akun['nama']; ?></td>
             <td><?= $akun['username']; ?></td>
             <td><?= $akun['email']; ?></td>
-            <td><?= $akun['password']; ?></td>
+            <td>Password Ter-Enkripsi</td>
             <td><?= $akun['level']; ?></td>
             <td width="15%" class="text-center">
               <a href="ubah-akun.php?id_akun=<?= $akun['id_akun']; ?>" class="btn btn-sm btn-success">Ubah</a>

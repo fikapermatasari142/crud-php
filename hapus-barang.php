@@ -1,4 +1,6 @@
 <?php
+session_start(); // <-- INI YANG KURANG! WAJIB ADA DI BARIS PALING ATAS
+
 // membatasi hlmn sblm login
 if (!isset($_SESSION["login"])){
   echo "<script>

@@ -52,16 +52,16 @@ function create_barang($post)
     $nama = $post['nama'];
     $jumlah = $post['jumlah'];
     $harga = $post['harga'];
+    $id_akun = isset($post['id_akun']) ? (int)$post['id_akun'] : 1;
 
     // bikin brcode otomatis, ngikutin id trakhir
     $query_max = mysqli_query($db, "SELECT MAX(id_barang) as max_id FROM barang");
     $data_max = mysqli_fetch_assoc($query_max);
     $id_baru = $data_max['max_id'] + 1;
-    $barcode = 'BRG' . str_pad($id_baru, 4, '0, STR_PAD_LEFT');
+    $barcode = 'BRG' . str_pad($id_baru, 4, '0', STR_PAD_LEFT);
 
-    //query tmbh dta
-
-    $query = "INSERT INTO barang VALUES(null,'$nama', '$jumlah', '$harga', '$barcode', CURRENT_TIMESTAMP())";
+    //query tmbh dta - pake nama kolom biar gak error kalau nambah kolom
+    $query = "INSERT INTO barang (nama, jumlah, harga, barcode, tanggal, id_akun) VALUES('$nama', '$jumlah', '$harga', '$barcode', CURRENT_TIMESTAMP(), '$id_akun')";
 
     mysqli_query($db, $query);
 
@@ -76,13 +76,14 @@ function create_siswa($post) {
     $telepon = $post['telepon'];
     $alamat  = $post['alamat'];
     $email   = $post['email'];
+    $id_akun = isset($post['id_akun']) ? (int)$post['id_akun'] : 1;
     $foto    = upload_foto();
 
     if (!$foto) {
         return false;
     }
 
-    $query = "INSERT INTO siswa VALUES(null, '$nama', '$jurusan', '$jk', '$telepon', '$alamat', '$email', '$foto')";
+    $query = "INSERT INTO siswa (nama, jurusan, jk, telepon, alamat, email, foto, id_akun) VALUES('$nama', '$jurusan', '$jk', '$telepon', '$alamat', '$email', '$foto', '$id_akun')";
     mysqli_query($db, $query);
     return mysqli_affected_rows($db);
 }

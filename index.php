@@ -77,7 +77,7 @@ $jumlahAkun   = count(select("SELECT * FROM akun"));
   </div>
   <div class="card-body">
     <p>Selamat datang, <b><?= $_SESSION['nama'] ?? 'Admin'; ?></b>!</p>
-    <p>Silakan pilih menu di sebelah kiri untuk mengelola Data Barang, Data Siswa, dan Akun.</p>
+    <p>Silakan pilih menu di sebelah kiri.</p>
   </div>
 </div>
 

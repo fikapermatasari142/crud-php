@@ -29,7 +29,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
   <a href="index.php" class="brand-link">
     <img src="assets/img/logorpl.png" alt="Logo" class="brand-image img-circle elevation-3" style="opacity:.9">
-    <span class="brand-text">CRUD PHP - FZ</span>
+    <span class="brand-text">EduControl</span>
   </a>
   <div class="sidebar">
     <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">

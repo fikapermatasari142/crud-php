@@ -14,6 +14,8 @@ include 'config/app.php';
 $title = 'Tambah Data Barang';
 
 if(isset($_POST['tambah'])){
+    // Tambahin id_akun dari yang lagi login, biar nyambung ke tabel akun
+    $_POST['id_akun'] = $_SESSION['id_akun'];
     if(create_barang($_POST) > 0){
         echo "<script>alert('Data Barang Berhasil Ditambahkan'); document.location.href='databarang.php';</script>";
     } else {
